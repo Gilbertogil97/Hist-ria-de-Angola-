@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>História Interativa de Angola | Cores da Nação</title>
+    <meta name="description" content="Explore a história completa de Angola com as cores da bandeira nacional: vermelho, preto e amarelo. Uma viagem patriótica pela memória e desenvolvimento de Angola.">
+    <meta name="theme-color" content="#C8102E">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #F5F5F5;
+            color: #1F2937;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* CORES OFICIAIS DE ANGOLA */
+        :root {
+            --vermelho: #C8102E;      /* Vermelho da bandeira */
+            --vermelho-escuro: #9E0B24;
+            --vermelho-claro: #FFE5E9;
+            --preto: #000000;          /* Preto da bandeira */
+            --preto-suave: #1A1A1A;
+            --amarelo: #F2A900;        /* Amarelo dourado da bandeira */
+            --amarelo-escuro: #D48C00;
+            --amarelo-claro: #FFF8E7;
+            --cinza-claro: #F9F9F9;
+            --text-dark: #1F2937;
+            --text-gray: #4B5563;
+            --border-light: #E5E7EB;
+            --card-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Header Hero com cores patrióticas */
+        .hero-header {
+            background: linear-gradient(135deg, var(--preto) 0%, var(--vermelho) 50%, var(--amarelo) 100%);
+            color: white;
+            padding: 60px 20px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.08)" fill-opacity="1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-repeat: no-repeat;
+            background-position: bottom;
+            background-size: cover;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .hero-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+            position: relative;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-header h1 i {
+            color: var(--amarelo);
+        }
+
+        .hero-header p {
+            font-size: 1.2rem;
+            max-width: 650px;
+            margin: 0 auto;
+            opacity: 0.95;
+            position: relative;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        .stat-item {
+            text-align: center;
+            background: rgba(0,0,0,0.4);
+            padding: 12px 24px;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(242,169,0,0.5);
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--amarelo);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        /* Navigation com cores */
+        .nav-bar {
+            background: var(--preto);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .nav-link {
+            padding: 16px 24px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .nav-link i {
+            color: var(--amarelo);
+        }
+
+        .nav-link:hover {
+            color: var(--amarelo);
+            border-bottom-color: var(--amarelo);
+            background: rgba(255,255,255,0.05);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 48px 24px;
+        }
+
+        /* Sections */
+        .history-section {
+            background: white;
+            border-radius: 28px;
+            margin-bottom: 48px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, var(--vermelho) 0%, var(--preto-suave) 100%);
+            padding: 28px 32px;
+            color: white;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .section-header h2 i {
+            color: var(--amarelo);
+            margin-right: 10px;
+        }
+
+        .section-header p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .section-content {
+            padding: 32px;
+        }
+
+        /* Timeline Buttons */
+        .timeline-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+
+        .timeline-btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 50px;
+            background: var(--cinza-claro);
+            color: var(--vermelho);
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .timeline-btn.active {
+            background: var(--vermelho);
+            color: white;
+            box-shadow: 0 4px 12px rgba(200, 16, 46, 0.4);
+        }
+
+        .content-card {
+            background: var(--cinza-claro);
+            border-radius: 20px;
+            padding: 24px;
+            border-left: 4px solid var(--amarelo);
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .media-container {
+            margin: 24px 0;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .media-container iframe {
+            width: 100%;
+            max-width: 560px;
+            height: 315px;
+            border-radius: 16px;
+            border: none;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* Carousel */
+        .carousel-wrapper {
+            position: relative;
+            margin: 24px 0;
+        }
+
+        .carousel {
+            display: flex;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            gap: 24px;
+            padding-bottom: 16px;
+            scrollbar-width: thin;
+            scroll-snap-type: x mandatory;
+        }
+
+        .carousel::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .carousel::-webkit-scrollbar-track {
+            background: var(--border-light);
+            border-radius: 10px;
+        }
+
+        .carousel::-webkit-scrollbar-thumb {
+            background: var(--vermelho);
+            border-radius: 10px;
+        }
+
+        .carousel-item {
+            min-width: 300px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            scroll-snap-align: start;
+            flex-shrink: 0;
+        }
+
+        .carousel-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .carousel-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .carousel-caption {
+            padding: 16px;
+            font-weight: 500;
+            text-align: center;
+            color: var(--text-dark);
+        }
+
+        .carousel-controls {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .carousel-btn {
+            background: var(--vermelho);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .carousel-btn:hover {
+            background: var(--amarelo);
+            color: var(--preto);
+            transform: scale(1.05);
+        }
+
+        /* Milestone Timeline */
+        .milestone-timeline {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 32px 0;
+        }
+
+        .milestone {
+            flex: 1;
+            text-align: center;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--vermelho-claro), white);
+            border-radius: 16px;
+            min-width: 100px;
+            border-bottom: 3px solid var(--amarelo);
+        }
+
+        .milestone-year {
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: var(--vermelho);
+        }
+
+        /* Doc Cards */
+        .doc-card {
+            background: linear-gradient(135deg, var(--amarelo-claro), white);
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .doc-card a {
+            text-decoration: none;
+            font-weight: 700;
+            color: var(--vermelho);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .doc-card:hover {
+            background: var(--vermelho);
+            transform: translateY(-3px);
+        }
+
+        .doc-card:hover a {
+            color: var(--amarelo);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: var(--preto);
+            border-radius: 24px;
+            max-width: 800px;
+            width: 90%;
+            padding: 20px;
+            position: relative;
+            animation: modalFade 0.3s ease;
+            border: 2px solid var(--amarelo);
+        }
+
+        @keyframes modalFade {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            color: var(--amarelo);
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--vermelho);
+        }
+
+        .modal-iframe {
+            width: 100%;
+            height: 450px;
+            border: none;
+            border-radius: 16px;
+        }
+
+        /* Footer com cores patrióticas */
+        footer {
+            background: var(--preto);
+            color: #D1D5DB;
+            padding: 48px 24px 24px;
+            margin-top: 48px;
+            border-top: 4px solid var(--amarelo);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 32px;
+        }
+
+        .footer-col h4 {
+            color: var(--amarelo);
+            margin-bottom: 16px;
+        }
+
+        .footer-col p {
+            font-size: 0.85rem;
+            max-width: 280px;
+        }
+
+        .footer-col a {
+            color: var(--amarelo);
+            text-decoration: none;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 32px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 32px;
+            font-size: 0.75rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-header h1 { font-size: 2rem; }
+            .section-header h2 { font-size: 1.4rem; }
+            .timeline-buttons { flex-direction: column; }
+            .nav-container { padding: 12px 16px; }
+            .nav-link { padding: 10px 16px; font-size: 0.85rem; }
+            .carousel-item { min-width: 260px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero-header">
+    <h1><i class="fas fa-flag-checkered"></i> História Interativa de Angola</h1>
+    <p>Uma viagem patriótica pelas raízes, luta, independência e desenvolvimento da nação angolana</p>
+    <div class="hero-stats">
+        <div class="stat-item"><div class="stat-number">1575</div><div class="stat-label">Fundaçāo de Luanda</div></div>
+        <div class="stat-item"><div class="stat-number">1975</div><div class="stat-label">Independência</div></div>
+        <div class="stat-item"><div class="stat-number">2002</div><div class="stat-label">Paz Consolidada</div></div>
+    </div>
+</header>
+
+<nav class="nav-bar">
+    <div class="nav-container">
+        <a class="nav-link" data-section="pre-colonial"><i class="fas fa-history"></i> Antes da Independência</a>
+        <a class="nav-link" data-section="pos-independencia"><i class="fas fa-flag-checkered"></i> Após a Independência</a>
+        <a class="nav-link" data-section="documentarios"><i class="fas fa-video"></i> Documentários</a>
+        <a class="nav-link" data-section="galeria"><i class="fas fa-images"></i> Galeria</a>
+        <a class="nav-link" data-section="linha-tempo"><i class="fas fa-timeline"></i> Linha do Tempo</a>
+    </div>
+</nav>
+
+<div class="container">
+    <!-- Seção: Antes da Independência -->
+    <section id="pre-colonial" class="history-section">
+        <div class="section-header">
+            <h2><i class="fas fa-landmark"></i> Antes da Independência</h2>
+            <p>Do domínio colonial aos movimentos de libertação — as raízes da nação angolana</p>
+        </div>
+        <div class="section-content">
+            <div class="timeline-buttons">
+                <button class="timeline-btn active" data-timeline="colonial"><i class="fas fa-building-columns"></i> Período Colonial</button>
+                <button class="timeline-btn" data-timeline="luta"><i class="fas fa-fist-raised"></i> Luta pela Independência</button>
+            </div>
+            
+            <div id="colonial-content" class="content-card">
+                <p><strong>📜 Período Colonial (1575–1974):</strong> Angola foi colónia portuguesa durante mais de 400 anos. A exploração de recursos naturais, o tráfico de escravos e o regime do trabalho forçado marcaram profundamente a sociedade angolana. Movimentos de resistência como a Revolta dos Bailundos (1902) e a formação dos primeiros grupos nacionalistas começaram a emergir no século XX.</p>
+                <div class="media-container">
+                    <iframe src="https://www.youtube.com/embed/6rXhZ4Yz9FM" title="História de Angola - Período Colonial" allowfullscreen></iframe>
+                </div>
+            </div>
+
+            <div id="luta-content" class="content-card hidden">
+                <p><strong>⚔️ Luta pela Independência (1961–1975):</strong> A luta armada contra o domínio colonial começou em 4 de Fevereiro de 1961, liderada por movimentos como o MPLA, FNLA e UNITA. Após a Revolução dos Cravos em Portugal (25 de Abril de 1974), o novo governo português reconheceu o direito à autodeterminação. A 11 de Novembro de 1975, Angola proclamou a sua independência, com Agostinho Neto como primeiro presidente.</p>
+                <div class="media-container">
+                    <iframe src="https://www.youtube.com/embed/rMtUQtPKq1U" title="Luta de libertação de Angola" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção: Após a Independência -->
+    <section id="pos-independencia" class="history-section">
+        <div class="section-header">
+            <h2><i class="fas fa-chart-line"></i> Após a Independência</h2>
+            <p>Guerra Civil, reconstrução e o renascimento de uma nação</p>
+        </div>
+        <div class="section-content">
+            <p style="margin-bottom: 20px;">Desde 1975, Angola enfrentou desafios profundos: a guerra civil (1975-2002), que devastou infraestruturas e dividiu o país. Com a paz consolidada em 2002, iniciou-se um ciclo de reconstrução, crescimento económico e estabilidade democrática. Hoje, Angola é uma das economias que mais cresce em África.</p>
+            <div class="media-container">
+                <iframe src="https://www.youtube.com/embed/QXgB9nZ9Z_k" title="Angola pós-independência" allowfullscreen></iframe>
+            </div>
+            <div class="milestone-timeline">
+                <div class="milestone"><div class="milestone-year">1975-2002</div><div>Guerra Civil</div></div>
+                <div class="milestone"><div class="milestone-year">2002</div><div>Acordo de Paz</div></div>
+                <div class="milestone"><div class="milestone-year">2008</div><div>Primeiras Eleições</div></div>
+                <div class="milestone"><div class="milestone-year">2020+</div><div>Diversificação Económica</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção: Documentários -->
+    <section id="documentarios" class="history-section">
+        <div class="section-header">
+            <h2><i class="fas fa-film"></i> Documentários Recomendados</h2>
+            <p>Produções essenciais para compreender a história angolana (clique para assistir)</p>
+        </div>
+        <div class="section-content">
+            <div class="carousel">
+                <div class="carousel-item doc-card">
+                    <a href="#" data-video="https://www.youtube.com/embed/6rXhZ4Yz9FM">
+                        <i class="fab fa-youtube" style="font-size: 2rem;"></i> Angola: Raízes do Colonialismo
+                    </a>
+                </div>
+                <div class="carousel-item doc-card">
+                    <a href="#" data-video="https://www.youtube.com/embed/rMtUQtPKq1U">
+                        <i class="fas fa-fist-raised"></i> A Luta pela Independência
+                    </a>
+                </div>
+                <div class="carousel-item doc-card">
+                    <a href="#" data-video="https://www.youtube.com/embed/QXgB9nZ9Z_k">
+                        <i class="fas fa-chart-line"></i> Angola: Reconstrução e Esperança
+                    </a>
+                </div>
+                <div class="carousel-item doc-card">
+                    <a href="#" data-video="https://www.youtube.com/embed/hoQdFJDTq0E">
+                        <i class="fas fa-microphone-alt"></i> Testemunhos da Independência
+                    </a>
+                </div>
+            </div>
+            <div class="carousel-controls">
+                <button class="carousel-btn" onclick="scrollCarousel('documentarios .carousel', -320)"><i class="fas fa-chevron-left"></i></button>
+                <button class="carousel-btn" onclick="scrollCarousel('documentarios .carousel', 320)"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção: Galeria -->
+    <section id="galeria" class="history-section">
+        <div class="section-header">
+            <h2><i class="fas fa-camera-retro"></i> Galeria Histórica</h2>
+            <p>Imagens que contam a história visual de Angola</p>
+        </div>
+        <div class="section-content">
+            <div class="carousel-wrapper">
+                <div class="carousel" id="galeriaCarousel">
+                    <div class="carousel-item"><img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Agostinho_Neto.jpg" alt="Agostinho Neto"><div class="carousel-caption">Dr. Agostinho Neto - Primeiro Presidente</div></div>
+                    <div class="carousel-item"><img src="https://upload.wikimedia.org/wikipedia/commons/7/7f/Angola_independence.jpg" alt="Independência"><div class="carousel-caption">Proclamação da Independência - 1975</div></div>
+                    <div class="carousel-item"><img src="https://upload.wikimedia.org/wikipedia/commons/1/14/Luanda_Skyline.jpg" alt="Luanda Moderna"><div class="carousel-caption">Luanda Contemporânea</div></div>
+                    <div class="carousel-item"><img src="https://upload.wikimedia.org/wikipedia/commons/e/ef/Kalandula_Falls.jpg" alt="Kalandula"><div class="carousel-caption">Quedas de Kalandula - Malanje</div></div>
+                    <div class="carousel-item"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d6/Fortaleza_de_S%C3%A3o_Miguel_%28cropped%29.jpg" alt="Fortaleza"><div class="carousel-caption">Fortaleza de São Miguel - Luanda</div></div>
+                    <div class="carousel-item"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Tundavala_%28Angola%29.jpg" alt="Tundavala"><div class="carousel-caption">Fenda da Tundavala - Huíla</div></div>
+                </div>
+                <div class="carousel-controls">
+                    <button class="carousel-btn" onclick="scrollCarousel('#galeriaCarousel', -320)"><i class="fas fa-chevron-left"></i></button>
+                    <button class="carousel-btn" onclick="scrollCarousel('#galeriaCarousel', 320)"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção: Linha do Tempo Interativa -->
+    <section id="linha-tempo" class="history-section">
+        <div class="section-header">
+            <h2><i class="fas fa-timeline"></i> Linha do Tempo Interativa</h2>
+            <p>Os momentos mais importantes da história de Angola</p>
+        </div>
+        <div class="section-content">
+            <div class="milestone-timeline">
+                <div class="milestone"><div class="milestone-year">1483</div><div>Chegada dos Portugueses</div></div>
+                <div class="milestone"><div class="milestone-year">1575</div><div>Fundação de Luanda</div></div>
+                <div class="milestone"><div class="milestone-year">1836</div><div>Fim do Tráfico de Escravos</div></div>
+                <div class="milestone"><div class="milestone-year">1961</div><div>Início da Luta Armada</div></div>
+                <div class="milestone"><div class="milestone-year">1975</div><div>Independência Nacional</div></div>
+                <div class="milestone"><div class="milestone-year">2002</div><div>Paz Definitiva</div></div>
+                <div class="milestone"><div class="milestone-year">2026</div><div>Futuro de Esperança</div></div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- Modal para Vídeos -->
+<div id="videoModal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close" onclick="closeModal()">&times;</span>
+        <iframe id="modalIframe" class="modal-iframe" src="" allowfullscreen></iframe>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-col">
+            <h4><i class="fas fa-flag-checkered"></i> História Interativa de Angola</h4>
+            <p>Projeto educativo dedicado à memória, valorização e difusão da história angolana, com as cores da nossa bandeira: Vermelho, Preto e Amarelo.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Fontes Oficiais</h4>
+            <p>Arquivo Histórico Nacional, Museu da Escravatura, Fundação Agostinho Neto, Wikimedia Commons, YouTube.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Contacto</h4>
+            <p><i class="fas fa-envelope"></i> historia@angolaeduca.ao<br><i class="fas fa-globe"></i> www.historiaangola.ao</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2026 História Interativa de Angola — <i class="fas fa-heart" style="color: var(--amarelo);"></i> Honrar o passado é construir o futuro. Todos os direitos reservados.</p>
+    </div>
+</footer>
+
+<script>
+    // Timeline buttons
+    const colonialBtn = document.querySelector('button[data-timeline="colonial"]');
+    const lutaBtn = document.querySelector('button[data-timeline="luta"]');
+    const colonialContent = document.getElementById('colonial-content');
+    const lutaContent = document.getElementById('luta-content');
+
+    function setActiveTimeline(active) {
+        if (active === 'colonial') {
+            colonialBtn.classList.add('active');
+            lutaBtn.classList.remove('active');
+            colonialContent.classList.remove('hidden');
+            lutaContent.classList.add('hidden');
+        } else {
+            lutaBtn.classList.add('active');
+            colonialBtn.classList.remove('active');
+            lutaContent.classList.remove('hidden');
+            colonialContent.classList.add('hidden');
+        }
+    }
+
+    if (colonialBtn && lutaBtn) {
+        colonialBtn.addEventListener('click', () => setActiveTimeline('colonial'));
+        lutaBtn.addEventListener('click', () => setActiveTimeline('luta'));
+    }
+    setActiveTimeline('colonial');
+
+    // Smooth scroll navigation
+    const sectionsMap = {
+        'pre-colonial': document.getElementById('pre-colonial'),
+        'pos-independencia': document.getElementById('pos-independencia'),
+        'documentarios': document.getElementById('documentarios'),
+        'galeria': document.getElementById('galeria'),
+        'linha-tempo': document.getElementById('linha-tempo')
+    };
+
+    document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const sectionId = this.getAttribute('data-section');
+            const target = sectionsMap[sectionId];
+            if (target) {
+                const offset = 70;
+                const pos = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                window.scrollTo({ top: pos, behavior: 'smooth' });
+            }
+        });
+    });
+
+    // Carousel scroll function
+    window.scrollCarousel = function(selector, scrollAmount) {
+        const carousel = document.querySelector(selector);
+        if (carousel) {
+            carousel.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+        }
+    };
+
+    // Modal video functionality
+    const modal = document.getElementById('videoModal');
+    const modalIframe = document.getElementById('modalIframe');
+
+    function openModal(videoUrl) {
+        modalIframe.src = videoUrl;
+        modal.style.display = 'flex';
+    }
+
+    window.closeModal = function() {
+        modalIframe.src = '';
+        modal.style.display = 'none';
+    }
+
+    // Attach click events to doc cards
+    document.querySelectorAll('.doc-card a').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const videoUrl = this.getAttribute('data-video');
+            if (videoUrl) {
+                openModal(videoUrl);
+            }
+        });
+    });
+
+    // Close modal on outside click
+    modal.addEventListener('click', function(e) {
+        if (e.target === modal) closeModal();
+    });
+
+    // Keyboard ESC
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && modal.style.display === 'flex') closeModal();
+    });
+
+    console.log("✅ História Interativa de Angola - Com as cores patrióticas da nossa bandeira!");
+</script>
+</body>
+</html>
